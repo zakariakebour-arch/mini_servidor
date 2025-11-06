@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Clientes</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(320deg,rgb(14, 11, 15),rgb(15, 174, 214)) no-repeat;
+            min-height: 100vh;
+            gap: 100px;
+        }
+        table{
+            width: 550px;
+            height: 300px;
+            box-shadow: 1px 1px 10px white;
+        }
+        table ,thead,th,tr,td{
+            border: none;
+            box-shadow: 1px 0 5px rgb(189, 170, 170);
+            text-align: center;
+            padding: 20px;
+        }
+        button{
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: linear-gradient(320deg,blue,rgb(27, 19, 27));
+        }
+        button a{
+            text-decoration: none;
+            color: red;
+            font-weight: bold;
+            text-shadow: 1px 1px 10px white;
+        }
+        button:hover{
+            transform: scaleY(1.1);
+            box-shadow: 1px 1px 10px rgb(34, 34, 34);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Lista de Clientes</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Correo</th>
+                <th>Plaza</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in cliente %}
+            <tr>
+                <td>{{ c[1] }}</td> 
+                <td>{{ c[2] }}</td> 
+                <td>{{ c[3] }}</td> 
+                <td>{{ c[4] }}</td> 
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <button>  <a href="{{ url_for('principal') }}">Volver al formulario</a>
+</button>
+</body>
+</html>

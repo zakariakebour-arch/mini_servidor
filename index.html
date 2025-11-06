@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario a rellenar</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(320deg,rgb(14, 11, 15),rgb(15, 174, 214)) no-repeat;
+            min-height: 100vh;
+        }
+        form{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 1px 1px 10px gray;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input{
+            border-radius: 10px;
+            padding: 10px;
+            border: none;
+            background: none;
+            box-shadow: 1px 1px 10px gray;
+            font-weight: bold;
+        }
+        button{
+            cursor: pointer;
+            padding: 10px;
+            background: linear-gradient(320deg,aqua,rgb(196, 199, 5));
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+
+        }
+        button:hover{
+            transform: scaleY(1.1);
+            box-shadow: 1px 1px 10px gray;
+        }
+        #mostrar a{
+            text-decoration: none;
+        }
+        #mostrar{
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translate(-50%);
+        }
+    </style>
+</head>
+<body>
+    <form action="/guardar" method="POST">
+        <label for="nombre">Nombre:</label>
+        <input type="text" name="nombre" placeholder="Introduce el nombre" required>
+        <label for="edad">Edad:</label>
+        <input type="text" name="edad" placeholder="Introduce la edad" required>
+        <label for="correo">Correo:</label>
+        <input type="text" name="correo" placeholder="Introduce el correo" required>
+        <label for="Plaza">Plaza:</label>
+        <input type="text" name="plaza" placeholder="Introduce la zona donde vives" required>
+        <button type="submit">Enviar</button>
+    </form>
+    <button id="mostrar"><a href="{{url_for('mostrar')}}">Mostrar de momento los clientes disponibles</a></button>
+</body>
+</html>
